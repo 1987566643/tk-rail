@@ -1,0 +1,6 @@
+# Never bake secrets or test artefacts into the image.
+uuid.txt
+Xray-linux-64.zip
+test-local.sh
+README.md
+*.log
