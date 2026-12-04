@@ -33,6 +33,7 @@ jobs:
         with:
           context: .
           file: ./Dockerfile
-          push: true
-          provenance: false
           tags: ghcr.io/1987566643/tk-rail:latest
+          provenance: false
+          sbom: false
+          outputs: type=registry,oci-mediatypes=false
