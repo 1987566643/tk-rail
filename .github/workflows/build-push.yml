@@ -1,0 +1,37 @@
+# Build the tk-rail image and push it to GHCR (public).
+# Runs on push to main and on manual trigger. No secrets needed:
+# the built-in GITHUB_TOKEN pushes to ghcr.io.
+# The image contains no UUID: the UUID is passed as an env var at deploy time.
+name: build-push-tk-rail
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - Dockerfile
+      - config.template.json
+      - entrypoint.sh
+      - .github/workflows/build-push.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: ghcr.io/1987566643/tk-rail:latest
